@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- IVI 다크 테마 기본색 -->
+    <color name="ivi_black">#FF0A0A0A</color>
+    <color name="ivi_surface">#FF1A1A1A</color>
+    <color name="ivi_surface_variant">#FF2A2A2A</color>
+    <color name="ivi_blue">#FF2196F3</color>
+    <color name="ivi_blue_dark">#FF1976D2</color>
+    <color name="ivi_text_primary">#FFFFFFFF</color>
+    <color name="ivi_text_secondary">#FFB0B0B0</color>
+    <color name="ivi_divider">#33FFFFFF</color>
+    <color name="ivi_warning">#FFFFB300</color>
+    <color name="ivi_error">#FFE53935</color>
+</resources>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 권한 -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Automotive Feature (에뮬레이터에서도 일반 태블릿으로 실행 가능) -->
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="false" />
+
+    <application
+        android:name=".IVIApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.IVILauncher"
+        android:supportsRtl="true">
+
+        <!-- 런처 메인 액티비티 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:theme="@style/Theme.IVILauncher.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- Automotive 홈 카테고리 -->
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- 설정 액티비티 -->
+        <activity
+            android:name=".ui.settings.SettingsActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:parentActivityName=".MainActivity"
+            android:theme="@style/Theme.IVILauncher.NoActionBar" />
+
+        <!-- 홈 이벤트 서비스 (AIDL) -->
+        <service
+            android:name=".service.HomeEventService"
+            android:exported="true"
+            android:permission="com.ivi.launcher.permission.HOME_EVENT">
+            <intent-filter>
+                <action android:name="com.ivi.launcher.action.HOME_EVENT_SERVICE" />
+            </intent-filter>
+        </service>
+
+        <!-- IVI 프레임워크 서비스 (팝업·OSD·차량 이벤트 통합, AIDL IPopupService 제공) -->
+        <service
+            android:name=".service.IVIFrameworkService"
+            android:exported="true"
+            android:foregroundServiceType="dataSync"
+            android:permission="com.ivi.launcher.permission.HOME_EVENT">
+            <intent-filter>
+                <action android:name="com.ivi.launcher.action.IVI_FRAMEWORK_SERVICE" />
+            </intent-filter>
+        </service>
+
+        <!-- 홈 버튼 예제 리시버 -->
+        <receiver
+            android:name=".receiver.HomeButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.ivi.action.HOME_PRESSED" />
+                <action android:name="com.ivi.action.DOCK_ITEM_SELECTED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+    <!-- AIDL 클라이언트 탐색을 위한 queries (Android 11+) -->
+    <queries>
+        <intent>
+            <action android:name="com.ivi.launcher.action.HOME_EVENT_SERVICE" />
+        </intent>
+    </queries>
+
+    <!-- 자체 권한 선언 -->
+    <permission
+        android:name="com.ivi.launcher.permission.HOME_EVENT"
+        android:protectionLevel="signature" />
+
+</manifest>

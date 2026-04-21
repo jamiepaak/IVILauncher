@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">IVI Launcher</string>
+
+    <!-- Dock -->
+    <string name="dock_home">홈</string>
+    <string name="dock_nav">내비</string>
+    <string name="dock_media">미디어</string>
+    <string name="dock_phone">전화</string>
+    <string name="dock_settings">설정</string>
+    <string name="dock_hvac">에어컨</string>
+
+    <!-- Settings 카테고리 -->
+    <string name="settings_title">설정</string>
+    <string name="settings_display">디스플레이</string>
+    <string name="settings_sound">사운드</string>
+    <string name="settings_bluetooth">블루투스</string>
+    <string name="settings_wifi">Wi-Fi</string>
+    <string name="settings_vehicle">차량 정보</string>
+    <string name="settings_system">시스템</string>
+
+    <!-- Display -->
+    <string name="display_brightness">밝기</string>
+    <string name="display_night_mode">야간 모드</string>
+
+    <!-- Sound -->
+    <string name="sound_master">마스터 볼륨</string>
+    <string name="sound_media">미디어</string>
+    <string name="sound_nav">내비게이션</string>
+    <string name="sound_phone">전화</string>
+    <string name="sound_notification">알림</string>
+
+    <!-- System -->
+    <string name="system_language">언어</string>
+    <string name="system_reset">초기화</string>
+
+    <!-- HVAC -->
+    <string name="hvac_title">에어컨</string>
+    <string name="hvac_temp_driver">운전석</string>
+    <string name="hvac_temp_passenger">동승석</string>
+    <string name="hvac_fan_speed">풍량</string>
+
+    <!-- 내비/미디어/전화 -->
+    <string name="nav_title">내비게이션</string>
+    <string name="media_title">미디어</string>
+    <string name="phone_title">전화</string>
+</resources>

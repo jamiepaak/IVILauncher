@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 기본 테마 (Compose에서 Material3 테마로 오버라이드) -->
+    <style name="Theme.IVILauncher" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/ivi_black</item>
+        <item name="android:statusBarColor">@color/ivi_black</item>
+        <item name="android:navigationBarColor">@color/ivi_black</item>
+    </style>
+
+    <style name="Theme.IVILauncher.NoActionBar" parent="Theme.IVILauncher">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+</resources>
